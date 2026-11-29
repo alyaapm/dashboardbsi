@@ -1,18 +1,37 @@
 # Sistem Pelaporan Harian ACFM
 
-**Prototipe simulasi untuk dokumentasi PKL/portofolio. Bukan sistem resmi BSI dan tidak terhubung ke sistem operasional BSI.** Seluruh akun dan catatan yang dibuat otomatis merupakan data dummy.
+**Prototipe simulasi untuk dokumentasi PKL/portofolio. Bukan sistem resmi BSI dan tidak terhubung ke sistem operasional BSI.** Semua akun dan catatan yang dibuat otomatis adalah data dummy.
 
-## Menjalankan secara lokal
+## Menjalankan di Windows
 
-```bash
-python -m venv .venv
-# Windows: .venv\\Scripts\\activate
-# macOS/Linux: source .venv/bin/activate
-pip install -r requirements.txt
-streamlit run app.py
-```
+1. Ekstrak ZIP ini ke folder baru yang kosong. Jangan menimpa folder proyek asli yang berisi database lokal.
+2. Buka Command Prompt pada folder hasil ekstrak, yaitu folder yang langsung berisi `app.py`.
+3. Periksa versi Python yang terpasang:
 
-Pada startup pertama, aplikasi membuat database SQLite, akun demo, produk contoh, target bulan berjalan, dan 30 laporan dummy. Seed hanya dijalankan jika tabel laporan masih kosong.
+   ```bat
+   py -0p
+   ```
+
+4. Gunakan Python 3.12. Jika Python 3.12 tersedia, jalankan perintah berikut satu per satu:
+
+   ```bat
+   py -3.12 -m venv .venv
+   .venv\Scripts\python.exe -m pip install --upgrade pip
+   .venv\Scripts\python.exe -m pip install -r requirements.txt
+   .venv\Scripts\python.exe -m streamlit run app.py
+   ```
+
+   Tidak perlu mengetik `streamlit run app.py` secara langsung. Menjalankan `python -m streamlit` memastikan Streamlit dipanggil dari Python environment yang sama dengan tempat library dipasang.
+
+5. Jika `py -0p` tidak menampilkan Python 3.12, pasang Python 3.12 terlebih dahulu dari https://www.python.org/downloads/ lalu buka Command Prompt baru.
+
+6. Jika pembuatan `.venv` gagal dengan pesan `Unable to copy ... venvlauncher.exe`, hapus folder `.venv` yang gagal dibuat (`rmdir /s /q .venv`) dan coba dengan instalasi Python 3.12. Jangan lanjut ke instalasi library sampai perintah pembuatan venv berhasil.
+
+## Menjalankan di Streamlit Community Cloud
+
+1. Unggah semua isi folder ini ke root repository GitHub. File `app.py` harus berada di root repository, bukan di dalam subfolder.
+2. Pastikan `acfm.db`, file Excel/data PKL, dan data pribadi tidak diunggah.
+3. Di Streamlit Community Cloud, pilih repository, branch utama, dan Main file path `app.py`, lalu deploy.
 
 ## Akun demo
 
@@ -23,22 +42,17 @@ Pada startup pertama, aplikasi membuat database SQLite, akun demo, produk contoh
 | Staf | `staf2` | `Staf#123` |
 | Staf | `staf3` | `Staf#123` |
 
-Akun ini hanya untuk demo publik. Jangan gunakan password atau data pribadi/operasional.
-
-## Deploy ke Streamlit Community Cloud
-
-1. Buat repository GitHub baru dan unggah file aplikasi (jangan unggah database lokal atau file data PKL asli).
-2. Pastikan `app.py`, `db.py`, `services.py`, `theme.py`, `seed_demo.py`, `requirements.txt`, dan `config.toml` berada di root repository.
-3. Di Streamlit Community Cloud, pilih repository tersebut, branch utama, dan Main file path `app.py`.
-4. Deploy. Database dan data dummy dibuat otomatis saat aplikasi pertama kali dijalankan.
-
-**Batasan penyimpanan:** versi demo memakai SQLite lokal. Perubahan yang dilakukan pengunjung dapat hilang ketika instance Streamlit Cloud dihentikan, dibangun ulang, atau dimulai ulang. Jangan gunakan versi ini untuk pencatatan operasional atau data penting. Untuk penggunaan berkelanjutan, pindahkan database ke layanan database terkelola yang persisten.
+Saat pertama dijalankan, aplikasi membuat database SQLite, akun demo, produk contoh, target bulan berjalan, dan 30 laporan dummy. Seed tidak dijalankan ulang jika tabel laporan sudah berisi data.
 
 ## Pengujian
 
-```bash
-python -m unittest test_manual -v
+```bat
+.venv\Scripts\python.exe -m unittest test_manual -v
 ```
+
+## Batasan
+
+Versi demo memakai SQLite lokal. Perubahan yang dilakukan pengunjung dapat hilang ketika instance Streamlit Cloud dihentikan, dibangun ulang, atau dimulai ulang. Jangan gunakan untuk pencatatan operasional atau data penting. Untuk penggunaan berkelanjutan, database harus dipindahkan ke layanan penyimpanan persisten.
 
 ## Catatan perhitungan
 
