@@ -1,4 +1,4 @@
-"""Sistem Pelaporan Harian ACFM."""
+"""Sistem Pelaporan Harian BSI Area Yogyakarta."""
 import calendar
 from datetime import date
 import pandas as pd
@@ -11,7 +11,7 @@ import theme
 import seed_demo
 from services import rp
 
-st.set_page_config(page_title="ACFM Reporting System", page_icon="📊", layout="wide", initial_sidebar_state="expanded")
+st.set_page_config(page_title="BSI Area Yogyakarta Reporting System", page_icon="📊", layout="wide", initial_sidebar_state="expanded")
 
 @st.cache_resource
 def _init():
@@ -64,19 +64,41 @@ def login_page():
     theme.brand_header()
     st.markdown(
         """<div class="login-intro">
-            <div class="eyebrow">AREA CONSUMER FINANCING MANAGER</div>
-            <h1>Sistem Pelaporan Harian ACFM</h1>
+            <div class="eyebrow">BSI AREA YOGYAKARTA</div>
+            <h1>Sistem Pelaporan Harian BSI Area Yogyakarta</h1>
             <p>Catat laporan deal harian dan pantau pencapaian target divisi dalam satu tempat.</p>
-            <span class="branding-note">SISTEM PELAPORAN HARIAN ACFM</span>
+            <span class="branding-note">SISTEM PELAPORAN HARIAN BSI AREA YOGYAKARTA</span>
         </div>""",
         unsafe_allow_html=True,
     )
+
     _, center, _ = st.columns([1, 1.05, 1])
     with center:
         with st.container(border=True):
-            st.markdown('<div class="login-card-title">Selamat datang</div><div class="login-card-subtitle">Masuk menggunakan akun yang telah terdaftar.</div>', unsafe_allow_html=True)
+            st.markdown(
+                '<div class="login-card-title">Selamat datang</div>'
+                '<div class="login-card-subtitle">Masuk menggunakan akun yang telah terdaftar.</div>',
+                unsafe_allow_html=True
+            )
             _login_form()
-    st.markdown('<div class="login-footer">ACFM Reporting System</div>', unsafe_allow_html=True)
+
+    # Informasi akun demo
+    st.info("""
+    **Silahkan login menggunakan akun berikut (hanya untuk percobaan)**
+
+    **Supervisor**
+    - Username: `svbsi`
+    - Password: `svbsi123`
+
+    **Staf**
+    - Username: `stafbsi`
+    - Password: `stafbsi123`
+    """)
+
+    st.markdown(
+        '<div class="login-footer">BSI Area Yogyakarta Reporting System</div>',
+        unsafe_allow_html=True
+    )
 
 
 def _login_form():
@@ -84,6 +106,7 @@ def _login_form():
         u = st.text_input("Username")
         p = st.text_input("Password", type="password")
         ok = st.form_submit_button("Masuk")
+
     if ok:
         user = sv.authenticate(u, p)
         if user:
@@ -91,11 +114,10 @@ def _login_form():
             st.rerun()
         st.error("Username atau password salah, atau akun nonaktif.")
 
-
 # ---------------- Dashboard ----------------
 def page_dashboard(user):
     is_admin = user["role"] == "Admin"
-    theme.hero("Dashboard ACFM" if is_admin else "Dashboard", "Pantau pencapaian target dan kontribusi tim secara real-time")
+    theme.hero("Dashboard BSI Area Yogyakarta" if is_admin else "Dashboard", "Pantau pencapaian target dan kontribusi tim secara real-time")
     today = date.today()
     f = st.columns(4)
     tahun = f[0].selectbox("Tahun", range(today.year - 2, today.year + 2), index=2)
@@ -293,7 +315,7 @@ def page_validasi(user):
 
 
 def page_target(user):
-    theme.hero("Target Bulanan Divisi ACFM")
+    theme.hero("Target Bulanan Divisi BSI Area Yogyakarta")
     tahun, bulan = pilih_periode("tg")
     t = sv.get_target(tahun, bulan)
     with st.form("target"):
@@ -342,8 +364,8 @@ def page_staf(user):
     tabel(
         us.assign(
             role=us.role.map({
-                "Admin": "Supervisor ACFM",
-                "Staf": "Staf ACFM"
+                "Admin": "Supervisor BSI Area Yogyakarta",
+                "Staf": "Staf BSI Area Yogyakarta"
             }),
             aktif=us.aktif.map({
                 1: "Aktif",
@@ -373,8 +395,8 @@ def page_staf(user):
             "Role",
             ["Staf", "Admin"],
             format_func=lambda x: {
-                "Staf": "Staf ACFM",
-                "Admin": "Supervisor ACFM"
+                "Staf": "Staf BSI Area Yogyakarta",
+                "Admin": "Supervisor BSI Area Yogyakarta"
             }[x]
         )
 
@@ -417,8 +439,8 @@ def page_staf(user):
             ["Staf", "Admin"],
             index=["Staf", "Admin"].index(cur.role),
             format_func=lambda x: {
-                "Staf": "Staf ACFM",
-                "Admin": "Supervisor ACFM"
+                "Staf": "Staf BSI Area Yogyakarta",
+                "Admin": "Supervisor BSI Area Yogyakarta"
             }[x]
         )
 
@@ -496,7 +518,7 @@ def page_log(user):
     tabel(sv.get_log().rename(columns={"waktu": "Waktu", "pengguna": "Pengguna", "aksi": "Aktivitas", "detail": "Detail"}))
 
 
-ADMIN = {"Dashboard ACFM": page_dashboard, "Input Laporan Deal": page_input, "Data Laporan": page_data_laporan,
+ADMIN = {"Dashboard BSI Area Yogyakarta": page_dashboard, "Input Laporan Deal": page_input, "Data Laporan": page_data_laporan,
          "Validasi Laporan": page_validasi, "Target Bulanan": page_target, "Data Staf": page_staf,
          "Data Produk": page_produk, "Ekspor Laporan": page_ekspor, "Log Aktivitas": page_log}
 STAF = {"Dashboard": page_dashboard, "Input Laporan Deal": page_input, "Riwayat Laporan": page_riwayat, "Rekap Laporan Saya": page_rekap_saya}
@@ -513,7 +535,7 @@ def main():
     theme.brand_header()
     menu = ADMIN if user["role"] == "Admin" else STAF
     with st.sidebar:
-        st.markdown(f"**{user['nama']}**  \nRole: {'Supervisor ACFM' if user['role'] == 'Admin' else 'Staf ACFM'}")
+        st.markdown(f"**{user['nama']}**  \nRole: {'Supervisor' if user['role'] == 'Admin' else 'Staf ACFM'}")
         pilih = st.radio("Menu", list(menu))
         if st.button("Keluar"):
             sv.log(user["id"], "Logout")

@@ -1,35 +1,32 @@
+import db
 
-from db import db, hash_password
+conn = db.get_conn()
+c = conn.cursor()
 
-accounts = [
-    ("svacfm", "Supervisor", "Svacfm#1", "Admin"),
-    ("staf1", "Staf 1", "Staf1#2026", "Staf"),
-    ("staf2", "Staf 2", "Staf2#2026", "Staf"),
-    ("staf3", "Staf 3", "Staf3#2026", "Staf"),
-    ("staf4", "Staf 4", "Staf4#2026", "Staf"),
-    ("staf5", "Staf 5", "Staf5#2026", "Staf"),
-]
+# Cek akun sebelum perubahan
+print("Akun sebelum perubahan:")
+c.execute("SELECT username, nama, role, aktif FROM users")
+for row in c.fetchall():
+    print(dict(row))
 
-with db() as c:
-    for username, nama, password, role in accounts:
-        password_hash = hash_password(password)
+# Ubah username svacfm menjadi svbsi
+c.execute("""
+    UPDATE users
+    SET username = ?
+    WHERE username = ?
+""", ("svbsi", "svacfm"))
 
-        existing = c.execute(
-            "SELECT id FROM users WHERE username = ?",
-            (username,)
-        ).fetchone()
+conn.commit()
 
-        if existing:
-            c.execute("""
-                UPDATE users
-                SET nama = ?, password_hash = ?, role = ?, aktif = 1
-                WHERE username = ?
-            """, (nama, password_hash, role, username))
-        else:
-            c.execute("""
-                INSERT INTO users
-                (username, nama, password_hash, role, aktif)
-                VALUES (?, ?, ?, ?, 1)
-            """, (username, nama, password_hash, role))
+if c.rowcount > 0:
+    print("\nUsername berhasil diubah!")
+else:
+    print("\nUsername svacfm tidak ditemukan.")
 
-print("Enam akun berhasil diperbarui.")
+# Cek akun setelah perubahan
+print("\nAkun setelah perubahan:")
+c.execute("SELECT username, nama, role, aktif FROM users")
+for row in c.fetchall():
+    print(dict(row))
+
+conn.close()

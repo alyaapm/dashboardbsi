@@ -80,12 +80,12 @@ ADD_COLUMNS = {
 PRODUK_AWAL = ["BSI Griya", "BSI Mitraguna Berkah", "BSI Mitraguna Online",
                "BSI Pensiun Berkah", "BSI Pra Pensiun Berkah", "BSI OTO"]  # nama generik, bukan produk resmi
 DEMO_USERS = [
-    ("svacfm", "Supervisor", "Svacfm#1", "Admin"),
-    ("staf1", "Staf 1", "Staf#1", "Staf"),
-    ("staf2", "Staf 2", "Staf#2", "Staf"),
-    ("staf3", "Staf 3", "Staf#3", "Staf"),
-    ("staf4", "Staf 3", "Staf#4", "Staf"),
-    ("staf5", "Staf 3", "Staf#5", "Staf"),
+    ("svbsi", "Supervisor", "SvBsi", "Supervisor"),
+    ("staf1", "Staf 1", "Staf1#2026", "Staf"),
+    ("staf2", "Staf 2", "Staf2#2026", "Staf"),
+    ("staf3", "Staf 3", "Staf3#2026", "Staf"),
+    ("staf4", "Staf 4", "Staf4#2026", "Staf"),
+    ("staf5", "Staf 5", "Staf5#2026", "Staf"),
 ]
 
 
