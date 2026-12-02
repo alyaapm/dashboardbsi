@@ -18,7 +18,7 @@ WHITE = "#FFFFFF"
 BORDER = "#E2ECEB"
 FONT = "Inter, Segoe UI, Arial, sans-serif"
 
-pio.templates["acfm"] = go.layout.Template(layout=dict(
+pio.templates["bsi"] = go.layout.Template(layout=dict(
     colorway=[TEAL, GOLD, TEAL_DARK, "#75C8C2", "#D49A2A", "#9BCFCB"],
     font=dict(family=FONT, color=INK, size=12),
     paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
@@ -29,7 +29,7 @@ pio.templates["acfm"] = go.layout.Template(layout=dict(
     legend=dict(orientation="h", y=-0.22, x=0),
     hoverlabel=dict(bgcolor=WHITE, font_color=INK, bordercolor=BORDER),
 ))
-pio.templates.default = "acfm"
+pio.templates.default = "bsi"
 
 CSS = f"""
 <style>

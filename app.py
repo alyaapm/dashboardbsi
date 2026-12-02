@@ -535,13 +535,13 @@ def main():
     theme.brand_header()
     menu = ADMIN if user["role"] == "Admin" else STAF
     with st.sidebar:
-        st.markdown(f"**{user['nama']}**  \nRole: {'Supervisor' if user['role'] == 'Admin' else 'Staf ACFM'}")
+        st.markdown(f"**{user['nama']}**  \nRole: {'Supervisor' if user['role'] == 'Admin' else 'Staf BSI'}")
         pilih = st.radio("Menu", list(menu))
         if st.button("Keluar"):
             sv.log(user["id"], "Logout")
             st.session_state.clear()
             st.rerun()
-        st.caption("Sistem pencatatan dan pemantauan laporan deal harian ACFM.")
+        st.caption("Sistem pencatatan dan pemantauan laporan deal harian BSI Area Yogyakarta.")
     menu[pilih](user)
 
 
